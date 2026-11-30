@@ -64,15 +64,16 @@ def highest_episodes(anime_list):
     episode_record=0
     episodes=0
     for i in anime_list:
-        try:
-            episodes_record=
-
-    
-
-
-
-
-
+       if "episodes" in i:
+           if i["episodes"]=="Unknown":
+               continue
+           else:
+               episodes=i["episodes"]
+               if episodes>episode_record:
+                   episode_record=episodes
+                   title=i["title"]
+    print(f"anime with the most episodes:{title} with {episode_record} episodes")
+highest_episodes(anime_list)
 # ------------------------------------------------------------
 # Q4. Nested lists
 # Each anime has a "genres" list. Each item in that list is a
