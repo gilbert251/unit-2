@@ -24,13 +24,31 @@ def scores(anime_list):
         except KeyError:
             continue
 
-    print(f"total:{high_score_amount}")
+    print(f"total anime rated 9 or higher:{high_score_amount}")
+scores(anime_list)
+
+
+
+
 
 # ------------------------------------------------------------
 # Q2. Accumulator
 # Calculate and print the average score of all the anime
 # in the list. Round the answer to 2 decimal places.
 # ------------------------------------------------------------
+
+def average_score(anime_list):
+    list=0
+    count=0
+    for i in anime_list:
+        try:
+            score = i["score"]
+            list+=score
+            count+=1
+        except KeyError:
+            continue
+    print (f"average score of all anime:{list/count:.2f}")
+average_score(anime_list)
 
 
 
@@ -42,6 +60,15 @@ def scores(anime_list):
 # Hint: look closely at the "episodes" values. Does every
 # anime have a number?
 # ------------------------------------------------------------
+def highest_episodes(anime_list):
+    episode_record=0
+    episodes=0
+    for i in anime_list:
+        try:
+            episodes_record=
+
+    
+
 
 
 
