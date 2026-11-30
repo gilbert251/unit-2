@@ -81,6 +81,16 @@ highest_episodes(anime_list)
 # Print the title of every anime that has the genre "Comedy".
 # ------------------------------------------------------------
 
+def generes(anime_list):
+    print("all anime with the genre comedy")
+    for i in anime_list:
+        try:
+            for j in i["genres"]:
+                if j["name"]=="Comedy":
+                    print(i["title"])
+        except KeyError:
+            continue
+generes(anime_list)
 
 
 
