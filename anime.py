@@ -4,7 +4,7 @@ with open("anime.json", "r", encoding="utf-8") as f:
     data = json.load(f)
 
 anime_list = data["data"]   # a list of 25 anime (each one is a dictionary)
-
+#note that what except keyerror does is just ignoring any values that would give errors otherwise
 
 
 # ------------------------------------------------------------
