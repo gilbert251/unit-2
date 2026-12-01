@@ -1,78 +1,98 @@
 import tkinter as tk
+from tkinter import messagebox
 import os
-import time
 import pygame
 
+# Initialize pygame mixer
+pygame.mixer.init()
+
 window = tk.Tk()
-window.title("Sign Up")
+window.title("Music Player")
 window.configure(bg="#e8eef7")
-window.geometry("800x500")
+window.geometry("300x330")
+
+def load_songs():
+    """Scans the folder for .mp3 files and adds them to the Listbox."""
+    mp3_files = [f for f in os.listdir('.') if f.lower().endswith('.mp3')]
+    song_list.delete(0, tk.END)
+    
+    if not mp3_files:
+        song_list.insert(tk.END, "No .mp3 files found")
+        song_list.config(state="disabled")
+        play.config(state="disabled")
+        return
+
+    for song in mp3_files:
+        song_list.insert(tk.END, os.path.splitext(song)[0])
 
 def play_music():
- pygame.mixer.init()
-
- mp3_files = [f for f in os.listdir('.') if f.lower().endswith('.mp3')]#finds that file ends with .mp3
-
- if not mp3_files:
-    print("No .mp3 files found in this folder, please add some music files first.")
-    exit()
-
- print("Available songs:")
- for song in mp3_files:
-    print(f"- {os.path.splitext(song)[0]}")#prints song title
-
- song_input = input("\nEnter the song name (you can copy and paste from the list): ").strip()
-
- if not song_input.lower().endswith('.mp3'):
-    filename = f"{song_input}.mp3"
- else:
-    filename = song_input
-
- if os.path.exists(filename):#confirms files exist
+    """Handles playing the selected song from the list."""
     try:
-        pygame.mixer.music.load(filename)
-        pygame.mixer.music.play()
-        
-        print(f"\nNow playing: {filename}")
-        print("Listening until the song finishes...")
-        
-        while pygame.mixer.music.get_busy():
-            time.sleep(0.5)
+        selected_indices = song_list.curselection()
+        if not selected_indices:
+            messagebox.showwarning("Selection Required", "Please click on a song in the list first!")
+            return
             
-        print("Stopping music (Song finished).")
-        pygame.mixer.music.stop()
-        
-    except pygame.error as e:
-        print(f"Error playing file: {e}")#displays errors
- else:
-    print(f"Error: Could not find '{filename}' in this folder.")
+        song_title = song_list.get(selected_indices[0])
+        filename = f"{song_title}.mp3"
 
-# pack() is used for the window's own widgets 
+        if os.path.exists(filename):
+            # Stop any currently playing music before loading a new one
+            if pygame.mixer.music.get_busy():
+                pygame.mixer.music.stop()
+                
+            pygame.mixer.music.load(filename)
+            pygame.mixer.music.play()
+            status_label.config(text=f"Now playing: {song_title}")
+        else:
+            messagebox.showerror("Error", f"Could not find '{filename}' in this folder.")
+            
+    except pygame.error as e:
+        messagebox.showerror("Playback Error", f"Could not decode file.\nDetails: {e}")
+
+def stop_music():
+    """Stops the currently playing music."""
+    pygame.mixer.music.stop()
+    status_label.config(text="Music stopped.")
+
+# --- GUI Elements ---
+
 title = tk.Label(
-    window, text="music player",
+    window, text="Music Player",
     font=("Arial", 18, "bold"), fg="#1a365d", bg="#e8eef7",
 )
 title.pack(pady=(15, 5))
 
-song_list = tk.Listbox(window)
-song_list.pack(pady=5)
+status_label = tk.Label(window, text="Select a song to play", font=("Arial", 9), fg="#4a5568", bg="#e8eef7")
+status_label.pack()
 
-card = tk.Frame(window, bg="white", relief="groove", bd=2)
-card.pack(padx=20, pady=10, fill="x")
+# Song Listbox (increased height slightly since the entry box was removed)
+song_list = tk.Listbox(window, width=28, height=8, font=("Arial", 10))
+song_list.pack(pady=10, padx=20)
 
-#grid() is used inside the card (a different container) 
-tk.Label(card, text="songs:", bg="white").grid(row=0, column=0, sticky="e", padx=8, pady=8)
-name_entry = tk.Entry(card, width=22)
-name_entry.grid(row=0, column=1, padx=8, pady=8)
-
+# Control Buttons Frame
+btn_frame = tk.Frame(window, bg="#e8eef7")
+btn_frame.pack(pady=5)
 
 play = tk.Button(
-    window, text="play",
-    font=("Arial", 12, "bold"),
+    btn_frame, text="Play",
+    font=("Arial", 11, "bold"),
     bg="#2b6cb0", fg="white",
     activebackground="#1a4a80", activeforeground="white",
-    cursor="hand2", padx=20, pady=4, command=play_music
+    cursor="hand2", padx=15, pady=4, command=play_music
 )
-play.pack(pady=10)
+play.pack(side=tk.LEFT, padx=5)
+
+stop = tk.Button(
+    btn_frame, text="Stop",
+    font=("Arial", 11, "bold"),
+    bg="#c53030", fg="white",
+    activebackground="#9b2c2c", activeforeground="white",
+    cursor="hand2", padx=15, pady=4, command=stop_music
+)
+stop.pack(side=tk.LEFT, padx=5)
+
+# Load available songs on startup
+load_songs()
 
 window.mainloop()
