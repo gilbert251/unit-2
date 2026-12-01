@@ -6,7 +6,7 @@ import pygame
 window = tk.Tk()
 window.title("Sign Up")
 window.configure(bg="#e8eef7")
-window.geometry("320x260")
+window.geometry("800x500")
 
 def play_music():
  pygame.mixer.init()
