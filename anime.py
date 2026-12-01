@@ -63,16 +63,16 @@ average_score(anime_list)
 def highest_episodes(anime_list):
     episode_record=0
     episodes=0
+    
     for i in anime_list:
-       if "episodes" in i:
-           if i["episodes"]=="Unknown":
-               continue
-           else:
-               episodes=i["episodes"]
-               if episodes>episode_record:
-                   episode_record=episodes
-                   title=i["title"]
-    print(f"anime with the most episodes:{title} with {episode_record} episodes")
+        if type(i["episodes"]) != int:
+            continue
+        else:
+            episodes=i["episodes"]
+            if episodes > episode_record:
+                episode_record=episodes
+                title = i["title_english"]
+    print(f"anime with the most episodes is:{title} with {episode_record} episodes")
 highest_episodes(anime_list)
 # ------------------------------------------------------------
 # Q4. Nested lists
@@ -82,7 +82,7 @@ highest_episodes(anime_list)
 # ------------------------------------------------------------
 
 def generes(anime_list):
-    user_input = input("Enter the genre you want to search for: ")
+    user_input = input("Enter the genre you want to search for: ").capitalize()
     print(f"all anime with the genre {user_input}")
     for i in anime_list:
         try:
@@ -92,8 +92,3 @@ def generes(anime_list):
         except KeyError:
             continue
 generes(anime_list)
-
-
-
-
-
