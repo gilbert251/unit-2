@@ -3,7 +3,6 @@ from tkinter import messagebox
 import os
 import pygame
 
-# Initialize pygame mixer
 pygame.mixer.init()
 
 window = tk.Tk()
@@ -12,9 +11,8 @@ window.configure(bg="#e8eef7")
 window.geometry("300x330")
 
 def load_songs():
-    """Scans the folder for .mp3 files and adds them to the Listbox."""
     mp3_files = [f for f in os.listdir('.') if f.lower().endswith('.mp3')]
-    song_list.delete(0, tk.END)
+    song_list.delete(0, tk.END)#tk.END tells where the end of a string is
     
     if not mp3_files:
         song_list.insert(tk.END, "No .mp3 files found")
@@ -26,7 +24,6 @@ def load_songs():
         song_list.insert(tk.END, os.path.splitext(song)[0])
 
 def play_music():
-    """Handles playing the selected song from the list."""
     try:
         selected_indices = song_list.curselection()
         if not selected_indices:
