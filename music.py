@@ -27,7 +27,7 @@ def play_music():
     try:
         selected = song_list.curselection()
         if not selected:
-            messagebox.showwarning("Selection Required", "Please click on a song in the list first!")
+            messagebox.showwarning("Please click on a song in the list first!")
             return
             
         song_title = song_list.get(selected[0])
