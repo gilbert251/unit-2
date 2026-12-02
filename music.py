@@ -48,7 +48,7 @@ def play_music():
         messagebox.showerror("Playback Error", f"Could not decode file.\nDetails: {e}")
 
 def stop_music():
-    """Stops the currently playing music."""
+    #Stops the currently playing music.
     pygame.mixer.music.stop()
     status_label.config(text="Music stopped.")
 
