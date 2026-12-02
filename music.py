@@ -25,12 +25,12 @@ def load_songs():
 
 def play_music():
     try:
-        selected_indices = song_list.curselection()
-        if not selected_indices:
+        selected = song_list.curselection()
+        if not selected:
             messagebox.showwarning("Selection Required", "Please click on a song in the list first!")
             return
             
-        song_title = song_list.get(selected_indices[0])
+        song_title = song_list.get(selected[0])
         filename = f"{song_title}.mp3"
 
         if os.path.exists(filename):
