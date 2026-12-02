@@ -52,8 +52,6 @@ def stop_music():
     pygame.mixer.music.stop()
     status_label.config(text="Music stopped.")
 
-# --- GUI Elements ---
-
 title = tk.Label(
     window, text="Music Player",
     font=("Arial", 18, "bold"), fg="#1a365d", bg="#e8eef7",
@@ -63,7 +61,7 @@ title.pack(pady=(15, 5))
 status_label = tk.Label(window, text="Select a song to play", font=("Arial", 9), fg="#4a5568", bg="#e8eef7")
 status_label.pack()
 
-# Song Listbox (increased height slightly since the entry box was removed)
+# Song List
 song_list = tk.Listbox(window, width=28, height=8, font=("Arial", 10))
 song_list.pack(pady=10, padx=20)
 
@@ -89,7 +87,7 @@ stop = tk.Button(
 )
 stop.pack(side=tk.LEFT, padx=5)
 
-# Load available songs on startup
+# Load available songs 
 load_songs()
 
 window.mainloop()
