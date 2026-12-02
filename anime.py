@@ -82,7 +82,7 @@ highest_episodes(anime_list)
 # ------------------------------------------------------------
 
 def generes(anime_list):
-    user_input = input("Enter the genre you want to search for: ").capitalize()
+    user_input = input("Enter the genre you want to search for(for example, comedy) and make sure you spell it properly: ").capitalize()
     print(f"all anime with the genre {user_input}")
     for i in anime_list:
         try:
