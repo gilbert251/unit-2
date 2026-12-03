@@ -52,13 +52,15 @@ data = [
 # Print the order name, sku, and price of every item with a
 # price greater than 50. Then print how many items there were.
 # ------------------------------------------------------------
-def find_price(data):
-
-    for order in data:
-     for item in order["items"]:
-        if item["price"]>50:
-           print(f[name])
-
+def find_price(data, amount):
+ print("Items with price greater than 50:")
+ for order in data:
+        for item in order["items"]:
+            if item["price"] > 50:
+                amount += 1
+                print(f"{order['name']}, {item['sku']}, {item['price']}")
+ print(f"Total items with price greater than 50: {amount}")
+find_price(data, 0)
 
 
 # ------------------------------------------------------------
@@ -68,7 +70,17 @@ def find_price(data):
 # Hint: look closely at the "weight" values. Does every item
 # have a weight? What type of data is weight stored as?
 # ------------------------------------------------------------
-
+def calculate_average_weight(data):
+    total_weight = 0
+    count = 0
+    for order in data:
+        for item in order["items"]:
+            if "weight" in item:
+                total_weight += float(item["weight"])
+                count += 1
+    average_weight = total_weight / count if count > 0 else 0
+    print(f"Average weight: {round(average_weight, 2)}")
+calculate_average_weight(data)
 
 
 
@@ -77,8 +89,19 @@ def find_price(data):
 # Print the sku of the most expensive item, its price, and the
 # name of the order it belongs to.
 # ------------------------------------------------------------
-
-
+def find_most_expensive_item(data): 
+    max_price = 0
+    max_sku = ""
+    max_order_name = ""
+    for order in data:
+        for item in order["items"]:
+            if item["price"] > max_price:
+                max_price = item["price"]
+                max_sku = item["sku"]
+                max_order_name = order["name"]
+    print(f"Most expensive item: {max_sku}, Price: {max_price}, Order: {max_order_name}")
+    return max_sku, max_price, max_order_name
+find_most_expensive_item(data)
 
 
 # ------------------------------------------------------------
@@ -88,3 +111,15 @@ def find_price(data):
 # appears across ALL the items in ALL the orders.
 # Print the dictionary at the end.
 # ------------------------------------------------------------
+def count_tags(data):
+    tag_counts = {}
+    for order in data:
+        for item in order["items"]:
+            for tag in item["tags"]:
+                if tag in tag_counts:
+                    tag_counts[tag] += 1
+                else:
+                    tag_counts[tag] = 1
+    return tag_counts
+counts = count_tags(data)
+print("Tag counts:", counts)
