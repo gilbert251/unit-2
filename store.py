@@ -52,7 +52,12 @@ data = [
 # Print the order name, sku, and price of every item with a
 # price greater than 50. Then print how many items there were.
 # ------------------------------------------------------------
+def find_price(data):
 
+    for order in data:
+     for item in order["items"]:
+        if item["price"]>50:
+           print(f[name])
 
 
 
@@ -83,4 +88,3 @@ data = [
 # appears across ALL the items in ALL the orders.
 # Print the dictionary at the end.
 # ------------------------------------------------------------
-
