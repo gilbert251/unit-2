@@ -76,10 +76,10 @@ def calculate_average_weight(data):
     for order in data:
         for item in order["items"]:
             if "weight" in item:
-                total_weight += float(item["weight"])
+                total_weight += float(item["weight"])#you need to turn into a float becuase it counts decimals, while int( does not
                 count += 1
     average_weight = total_weight / count if count > 0 else 0
-    print(f"Average weight: {round(average_weight, 2)}")
+    print(f"Average weight of all items: {average_weight:.2f}")
 calculate_average_weight(data)
 
 
@@ -123,3 +123,15 @@ def count_tags(data):
     return tag_counts
 counts = count_tags(data)
 print("Tag counts:", counts)
+
+
+
+
+
+
+
+
+
+
+
+
