@@ -11,7 +11,7 @@ window.configure(bg="#e8eef7")
 window.geometry("300x330")
 
 def load_songs():
-    mp3_files = [f for f in os.listdir('.') if f.lower().endswith('.mp3')]
+    mp3_files = [file for file in os.listdir('.') if file.lower().endswith('.mp3')]
     song_list.delete(0, tk.END)#tk.END tells where the end of a string is
     
     if not mp3_files:
