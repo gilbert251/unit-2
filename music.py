@@ -1,3 +1,4 @@
+#need to add interface that displays cover art for selected song
 import tkinter as tk
 from tkinter import messagebox
 import os
