@@ -9,8 +9,8 @@ import pygame
 
 pygame.mixer.init()
 
-COVER_SIZE = (140, 140)
-FALLBACK_COVER_NAMES = ("cover.jpg", "cover.jpeg", "folder.jpg", "folder.jpeg")
+cover_size = (140, 140)
+fallback_cover_names = ("cover.jpg", "cover.jpeg", "folder.jpg", "folder.jpeg")
 
 window = tk.Tk()
 window.title("Music Player")
@@ -19,21 +19,21 @@ window.geometry("320x480")
 
 
 def to_cover_photo(image):
-    """Resize a PIL Image to COVER_SIZE without distortion and return PhotoImage."""
+    """Resize a PIL Image to cover_size without distortion and return PhotoImage."""
     resized = image.copy()
-    resized.thumbnail(COVER_SIZE, Image.Resampling.LANCZOS)
+    resized.thumbnail(cover_size, Image.Resampling.LANCZOS)
 
-    canvas = Image.new("RGB", COVER_SIZE, color="#dbe4f0")
+    canvas = Image.new("RGB", cover_size, color="#dbe4f0")
     offset = (
-        (COVER_SIZE[0] - resized.width) // 2,
-        (COVER_SIZE[1] - resized.height) // 2,
+        (cover_size[0] - resized.width) // 2,
+        (cover_size[1] - resized.height) // 2,
     )
     canvas.paste(resized, offset)
     return ImageTk.PhotoImage(canvas)
 
 
 def make_placeholder_photo():
-    placeholder = Image.new("RGB", COVER_SIZE, color="#cbd5e0")
+    placeholder = Image.new("RGB", cover_size, color="#cbd5e0")
     return ImageTk.PhotoImage(placeholder)
 
 
@@ -68,7 +68,7 @@ def find_local_jpg_image(song_title, mp3_filepath):
         f"{song_title}.jpeg",
         f"{song_title}.JPG",
         f"{song_title}.JPEG",
-        *FALLBACK_COVER_NAMES,
+        *fallback_cover_names,
     ]
 
     for name in candidate_names:
@@ -204,8 +204,8 @@ cover_label = tk.Label(
     font=("Arial", 10, "bold"),
     fg="#4a5568",
     bg="#cbd5e0",
-    width=COVER_SIZE[0],
-    height=COVER_SIZE[1],
+    width=cover_size[0],
+    height=cover_size[1],
 )
 cover_label.image = placeholder_photo
 cover_label.pack()
