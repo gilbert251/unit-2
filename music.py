@@ -1,10 +1,10 @@
+#need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
 import PIL
 import tkinter as tk
 from tkinter import messagebox
 import os,sys
 import pygame
 from PIL import Image
-#need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
 pygame.mixer.init()
 
 window = tk.Tk()
