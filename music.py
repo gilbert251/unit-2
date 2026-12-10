@@ -1,8 +1,10 @@
+import PIL
 import tkinter as tk
 from tkinter import messagebox
-import os
+import os,sys
 import pygame
-
+from PIL import Image
+#need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
 pygame.mixer.init()
 
 window = tk.Tk()
@@ -56,14 +58,14 @@ title = tk.Label(
     window, text="Music Player",
     font=("Arial", 18, "bold"), fg="#1a365d", bg="#e8eef7",
 )
-title.pack(pady=(15, 5))
+title.pack(pady=(15, 15))
 
 status_label = tk.Label(window, text="Select a song to play", font=("Arial", 9), fg="#4a5568", bg="#e8eef7")
 status_label.pack()
 
 # Song List
 song_list = tk.Listbox(window, width=28, height=8, font=("Arial", 10))
-song_list.pack(pady=10, padx=20)
+song_list.pack(pady=20, padx=20)
 
 # Control Buttons Frame
 btn_frame = tk.Frame(window, bg="#e8eef7")
