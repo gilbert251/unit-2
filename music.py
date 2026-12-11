@@ -4,13 +4,13 @@ import tkinter as tk
 from tkinter import messagebox
 import os,sys
 import pygame
-from PIL import Image
+from PIL import Image, ImageTk
 pygame.mixer.init()
 
 window = tk.Tk()
 window.title("Music Player")
 window.configure(bg="#e8eef7")
-window.geometry("300x330")
+window.geometry("1000x800")
 
 def load_songs():
     mp3_files = [file for file in os.listdir('.') if file.lower().endswith('.mp3')]
@@ -64,8 +64,8 @@ status_label = tk.Label(window, text="Select a song to play", font=("Arial", 9),
 status_label.pack()
 
 # Song List
-song_list = tk.Listbox(window, width=28, height=8, font=("Arial", 10))
-song_list.pack(pady=20, padx=20)
+song_list = tk.Listbox(window, width=20, height=5, font=("Arial", 10))
+song_list.pack(pady=10, padx=10)
 
 # Control Buttons Frame
 btn_frame = tk.Frame(window, bg="#e8eef7")
@@ -88,6 +88,10 @@ stop = tk.Button(
     cursor="hand2", padx=15, pady=4, command=stop_music
 )
 stop.pack(side=tk.LEFT, padx=5)
+#replace this big red box with the cover art of the selected song
+art_frame = tk.Frame(window, width=300, height=300, bg="#d41c1c")
+art_frame.pack(pady=20)
+art_frame.pack_propagate(False)
 
 # Load available songs 
 load_songs()
