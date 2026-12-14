@@ -12,6 +12,7 @@ window.title("Music Player")
 window.configure(bg="#e8eef7")
 window.geometry("1000x800")
 
+
 def load_songs():
     mp3_files = [file for file in os.listdir('.') if file.lower().endswith('.mp3')]
     song_list.delete(0, tk.END)#tk.END tells where the end of a string is
@@ -53,6 +54,8 @@ def stop_music():
     #Stops the currently playing music.
     pygame.mixer.music.stop()
     status_label.config(text="Music stopped.")
+
+#need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
 
 title = tk.Label(
     window, text="Music Player",
