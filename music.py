@@ -56,11 +56,28 @@ def stop_music():
     pygame.mixer.music.stop()
     status_label.config(text="Music stopped.")
 #need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
-def open_img():
-    # Select the Imagename  from a folder 
-    x = openfilename()
+def update_cover_art():
+    supported_extensions = ['.png', '.jpg', '.jpeg', '.webp']
+    image_path=None
 
     # opens the image
+    for ext in supported_extensions:
+        if os.path.exists(f"{song_title}{ext}"):
+            image_path = f"{song_title}{ext}"
+            break
+
+    if image_path:
+        img = Image.open(image_path)
+        img = img.resize((300, 300), Image.LANCZOS)
+        photo = ImageTk.PhotoImage(img)
+        
+        art_label.config(image=photo, text="")
+        art_label.image = photo  # Keep a reference so Python doesn't delete it
+    else:
+        # Fallback if no matching image is found in the folder
+        art_label.config(image="", text="No Cover Art", fg="white", font=("Arial", 12, "bold"))
+        art_label.image = None
+
     img = Image.open(x)
     
     # resize the image and apply a high-quality down sampling filter
