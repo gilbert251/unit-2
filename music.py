@@ -1,4 +1,5 @@
 #need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
+from tkinter import filedialog
 import PIL
 import tkinter as tk
 from tkinter import messagebox
@@ -54,8 +55,26 @@ def stop_music():
     #Stops the currently playing music.
     pygame.mixer.music.stop()
     status_label.config(text="Music stopped.")
-
 #need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
+def open_img():
+    # Select the Imagename  from a folder 
+    x = openfilename()
+
+    # opens the image
+    img = Image.open(x)
+    
+    # resize the image and apply a high-quality down sampling filter
+    img = img.resize((250, 250), Image.LANCZOS)
+
+    # PhotoImage class is used to add image to widgets, icons etc
+    img = ImageTk.PhotoImage(img)
+ 
+    # create a label
+    panel = Label(root, image = img)
+    
+    # set the image as img 
+    panel.image = img
+    panel.grid(row = 2)
 
 title = tk.Label(
     window, text="Music Player",
