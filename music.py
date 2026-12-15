@@ -1,9 +1,9 @@
-#need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
-from tkinter import filedialog
-import PIL
+
+
+
 import tkinter as tk
 from tkinter import messagebox
-import os,sys
+import os
 import pygame
 from PIL import Image, ImageTk
 pygame.mixer.init()
@@ -119,10 +119,10 @@ stop = tk.Button(
 )
 stop.pack(side=tk.LEFT, padx=5)
 
-art_frame = tk.Frame(window, width=300, height=300, bg="#d41c1c")
+art_frame = tk.Frame(window, width=300, height=300, bg="#ffffff")
 art_frame.pack(pady=20)
 art_frame.pack_propagate(False)
-art_label = tk.Label(art_frame, bg="#d41c1c")
+art_label = tk.Label(art_frame, bg="#ffffff")
 art_label.pack(expand=True, fill=tk.BOTH)
 # Load available songs 
 load_songs()
