@@ -56,7 +56,11 @@ def stop_music():
     pygame.mixer.music.stop()
     status_label.config(text="Music stopped.")
 #need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
-def update_cover_art():
+def update_cover_art(event=None):
+    selected = song_list.curselection()
+    if not selected:
+        return
+    song_title = song_list.get(selected[0])
     supported_extensions = ['.png', '.jpg', '.jpeg', '.webp']
     image_path=None
 
@@ -68,7 +72,7 @@ def update_cover_art():
 
     if image_path:
         img = Image.open(image_path)
-        img = img.resize((300, 300), Image.LANCZOS)
+        img = img.resize((300, 300), Image.Resampling.LANCZOS)#LANCZOS shrinks photos
         photo = ImageTk.PhotoImage(img)
         
         art_label.config(image=photo, text="")
@@ -78,20 +82,6 @@ def update_cover_art():
         art_label.config(image="", text="No Cover Art", fg="white", font=("Arial", 12, "bold"))
         art_label.image = None
 
-    img = Image.open(x)
-    
-    # resize the image and apply a high-quality down sampling filter
-    img = img.resize((250, 250), Image.LANCZOS)
-
-    # PhotoImage class is used to add image to widgets, icons etc
-    img = ImageTk.PhotoImage(img)
- 
-    # create a label
-    panel = Label(root, image = img)
-    
-    # set the image as img 
-    panel.image = img
-    panel.grid(row = 2)
 
 title = tk.Label(
     window, text="Music Player",
@@ -105,6 +95,7 @@ status_label.pack()
 # Song List
 song_list = tk.Listbox(window, width=20, height=5, font=("Arial", 10))
 song_list.pack(pady=10, padx=10)
+song_list.bind("<<ListboxSelect>>", update_cover_art)
 
 # Control Buttons Frame
 btn_frame = tk.Frame(window, bg="#e8eef7")
@@ -131,7 +122,8 @@ stop.pack(side=tk.LEFT, padx=5)
 art_frame = tk.Frame(window, width=300, height=300, bg="#d41c1c")
 art_frame.pack(pady=20)
 art_frame.pack_propagate(False)
-
+art_label = tk.Label(art_frame, bg="#d41c1c")
+art_label.pack(expand=True, fill=tk.BOTH)
 # Load available songs 
 load_songs()
 
