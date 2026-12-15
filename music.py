@@ -55,7 +55,7 @@ def stop_music():
     #Stops the currently playing music.
     pygame.mixer.music.stop()
     status_label.config(text="Music stopped.")
-#need to add images for songs selection using PIL. remember:cannot use mutagen since it doesn not work on windows
+
 def update_cover_art(event=None):
     selected = song_list.curselection()
     if not selected:
@@ -118,7 +118,7 @@ stop = tk.Button(
     cursor="hand2", padx=15, pady=4, command=stop_music
 )
 stop.pack(side=tk.LEFT, padx=5)
-#replace this big red box with the cover art of the selected song
+
 art_frame = tk.Frame(window, width=300, height=300, bg="#d41c1c")
 art_frame.pack(pady=20)
 art_frame.pack_propagate(False)
