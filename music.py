@@ -1,3 +1,4 @@
+
 import tkinter as tk
 from tkinter import messagebox
 import os
@@ -92,7 +93,7 @@ status_label.pack()
 # Song List
 song_list = tk.Listbox(window, width=20, height=5, font=("Arial", 10))
 song_list.pack(pady=10, padx=10)
-song_list.bind("<<ListboxSelect>>", update_cover_art)
+song_list.bind("<<ListboxSelect>>", update_cover_art) #upon selecting something from the list, the update cover art function is ran to match the songs name to it's jpg
 
 # Control Buttons Frame
 btn_frame = tk.Frame(window, bg="#e8eef7")
