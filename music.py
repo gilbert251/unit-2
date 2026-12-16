@@ -8,7 +8,7 @@ pygame.mixer.init()
 
 window = tk.Tk()
 window.title("Music Player")
-window.configure(bg="#e8eef7")
+window.configure(bg="#ffffff")
 window.geometry("1000x800")
 
 
@@ -83,11 +83,11 @@ def update_cover_art(event=None):
 
 title = tk.Label(
     window, text="Music Player",
-    font=("Arial", 18, "bold"), fg="#1a365d", bg="#e8eef7",
+    font=("Arial", 18, "bold"), fg="#1a365d", bg="#ffffff",
 )
 title.pack(pady=(15, 15))
 
-status_label = tk.Label(window, text="Select a song to play", font=("Arial", 9), fg="#4a5568", bg="#e8eef7")
+status_label = tk.Label(window, text="Select a song to play", font=("Arial", 9), fg="#4a5568", bg="#ffffff")
 status_label.pack()
 
 # Song List
@@ -96,7 +96,7 @@ song_list.pack(pady=10, padx=10)
 song_list.bind("<<ListboxSelect>>", update_cover_art) #upon selecting something from the list, the update cover art function is ran to match the songs name to it's jpg
 
 # Control Buttons Frame
-btn_frame = tk.Frame(window, bg="#e8eef7")
+btn_frame = tk.Frame(window, bg="#ffffff")
 btn_frame.pack(pady=5)
 
 play = tk.Button(
