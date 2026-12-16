@@ -40,7 +40,7 @@ def search_pokemon_by_name(data, query):
     for pokemon in data:
         # Get the English name (or string name depending on your JSON structure)
         name_info = pokemon.get("name")
-        english_name = name_info.get("english", "") if isinstance(name_info, dict) else name_info
+        english_name = name_info.get("english", "") if isinstance(name_info, dict) else name_info # isinstance determines if an object is an instance of a specified class 
         
         if query.lower() in english_name.lower():
             matching_pokemon.append(english_name)
