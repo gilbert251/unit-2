@@ -17,7 +17,7 @@ print(data[0])
 def print_pokemon_names(data, language="english"):
     for pokemon in data:
         name_info = pokemon.get("name")
-        if isinstance(name_info, dict):
+        if isinstance(name_info, dict): # isinstance determines if an object is an instance of a specified class 
             print(name_info.get(language.lower(), name_info.get("english")))
         else:
             print(name_info)
