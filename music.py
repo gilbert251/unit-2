@@ -96,7 +96,7 @@ song_list.pack(pady=10, padx=10)
 song_list.bind("<<ListboxSelect>>", update_cover_art) #upon selecting something from the list, the update cover art function is ran to match the songs name to it's jpg
 
 # Control Buttons Frame
-btn_frame = tk.Frame(window, bg="#ffffff")
+btn_frame = tk.Frame(window, bg="#ffffff") #bnt_frame is the parent frame for the two buttons, preventing them from being shoved all the way to the left and right
 btn_frame.pack(pady=5)
 
 play = tk.Button(
@@ -117,7 +117,7 @@ stop = tk.Button(
 )
 stop.pack(side=tk.LEFT, padx=5)
 
-art_frame = tk.Frame(window, width=300, height=300, bg="#ffffff")
+art_frame = tk.Frame(window, width=300, height=300, bg="#30a6bb")
 art_frame.pack(pady=20)
 art_frame.pack_propagate(False)
 art_label = tk.Label(art_frame, bg="#ffffff")
