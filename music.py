@@ -54,7 +54,7 @@ def stop_music():
     pygame.mixer.music.stop()
     status_label.config(text="Music stopped.")
 
-def update_cover_art(event=None):
+def update_cover_art(event=None): #event=none fixes a Type erorr cuased by update cover art.
     selected = song_list.curselection()
     if not selected:
         return
